@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Service Book — прототип</title>
+<meta name="claude:search" content="Клікабельний HTML-прототип мобільного застосунку — цифрової сервісної книжки автомобіля. Можна переходити між екранами Головна, Паспорт авто, Історія обслуговування, Статистика, додавати записи про ремонт із фото чека та змінювати пробіг. Темний інтерфейс із червоним акцентом у рамці телефона.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--screen:#141417;--card:#1d1d22;--line:#2a2a31;--ink:#f3f1f2;--mute:#9c98a0;--red:#e2475a;--red2:#ff6b7c;--soft:#3a1b21}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 600px at 50% 0,#2a1218,var(--bg));color:var(--ink);font:16px/1.5 Manrope,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:clip}
+header.top{width:100%;max-width:1000px;padding:24px 16px 8px;text-align:center}
+header.top h1{font-size:28px;line-height:1.1;margin:0 0 6px}
+header.top p{margin:0;color:var(--mute);font-size:14px}
+.phone{width:min(390px,100%);height:min(820px,100vh);margin:16px 0 32px;background:var(--screen);border-radius:44px;border:10px solid #000;box-shadow:0 30px 80px #0009,0 0 0 1px #333;position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:440px){.phone{border:0;border-radius:0;margin:0;height:100vh}header.top{display:none}}
+.status{display:flex;justify-content:space-between;padding:12px 26px 0;font-size:12px;font-weight:700}
+main{flex:1;overflow-y:auto;padding:12px 18px 110px}
+h2{font-size:24px;font-weight:800;margin:10px 0 16px;display:flex;justify-content:space-between;align-items:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:14px}
+.car{border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 60% 40%,#8c1f2e,#2a0d12 55%,#141417);height:190px;margin-bottom:16px;position:relative}
+.car svg{position:absolute;inset:auto 0 10px 0;width:100%;height:150px}
+.carhead{display:flex;justify-content:space-between;align-items:flex-start}
+.carhead b{font-size:24px;display:block;line-height:1.1}
+.carhead small{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.km{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;width:100%;text-align:left}
+.km small,.label{color:var(--mute);font-size:13px;display:block}
+.km strong{font-size:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700}
+.tile.hot{background:var(--red);border-color:var(--red)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;min-height:56px}
+.row .grow{flex:1}
+.row small{display:block;color:var(--mute);font-size:13px}
+.row.hot{background:var(--red);border-color:var(--red)}
+.row.hot small{color:#ffe1e5}
+.chev{color:var(--mute)}
+.timeline{position:relative;padding-left:22px}
+.timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--red);opacity:.7}
+.ev{position:relative}
+.ev:before{content:"";position:absolute;left:-21px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.date{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-bottom:-6px;position:relative;z-index:1;margin-left:10px}
+.chips{display:flex;gap:6px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px;overflow-x:auto}
+.chips button{flex:1;min-height:40px;border-radius:11px;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;padding:0 10px}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.big{font-size:30px;font-weight:800}
+.delta{font-weight:700;font-size:14px}
+.cat{display:grid;grid-template-columns:1fr auto 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cat:last-child{border:0}
+.bar{height:6px;border-radius:3px;background:var(--line);grid-column:1/-1;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:12px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:11px;color:var(--mute)}
+.chart span{width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--red2),var(--soft));min-height:3px}
+.primary{width:100%;min-height:52px;border-radius:16px;background:var(--red);font-weight:800;margin-top:6px}
+.ghost{width:100%;min-height:48px;border-radius:16px;border:1px solid var(--line);font-weight:700;margin-top:10px}
+nav{position:absolute;left:12px;right:12px;bottom:12px;background:#1b1b20ee;border:1px solid var(--line);border-radius:26px;display:flex;justify-content:space-around;align-items:center;height:72px;backdrop-filter:blur(8px)}
+nav button{width:48px;height:48px;display:grid;place-items:center;color:var(--mute);border-radius:14px}
+nav button[aria-current=page]{color:var(--red2)}
+nav .cam{width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 6px 20px #e2475a66}
+.sheet{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end;z-index:5}
+.sheet.open{display:flex}
+.sheet form{background:var(--screen);width:100%;border-radius:28px 28px 0 0;padding:20px 18px 24px;max-height:92%;overflow-y:auto;border-top:1px solid var(--line)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.toast{position:absolute;left:50%;top:50px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6;white-space:nowrap}
+.toast.show{opacity:1}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Car Service Book</h1>
+<p>Клікабельний прототип за макетами Figma · дані демонстраційні й зберігаються лише в цьому браузері</p>
+</header>
+
+<div class="phone" id="phone">
+<div class="status"><span>20:46</span><span>5G ▮▮▮</span></div>
+<main id="view" aria-live="polite"></main>
+<nav aria-label="Головне меню">
+<button data-go="home" aria-label="Головна"><svg class="icon"><use href="#i-home"/></svg></button>
+<button data-go="passport" aria-label="Паспорт авто"><svg class="icon"><use href="#i-car"/></svg></button>
+<button class="cam" data-add aria-label="Додати чек або запис"><svg class="icon"><use href="#i-cam"/></svg></button>
+<button data-go="stats" aria-label="Статистика"><svg class="icon"><use href="#i-stats"/></svg></button>
+<button data-go="profile" aria-label="Профіль"><svg class="icon"><use href="#i-user"/></svg></button>
+</nav>
+
+<div class="sheet" id="sheet">
+<form id="form">
+<h2>Новий запис <button type="button" class="iconbtn" id="close" aria-label="Закрити">✕</button></h2>
+<label for="f-title">Що зроблено</label>
+<input id="f-title" required placeholder="Напр., заміна масла">
+<div class="two">
+<div><label for="f-date">Дата</label><input id="f-date" type="date" required></div>
+<div><label for="f-cat">Категорія</label><select id="f-cat"><option value="service">Сервіс</option><option value="parts">Запчастини</option><option value="fuel">Пальне</option></select></div>
+</div>
+<div class="two">
+<div><label for="f-km">Пробіг, км</label><input id="f-km" type="number" inputmode="numeric" min="0" required></div>
+<div><label for="f-cost">Вартість, грн</label><input id="f-cost" type="number" inputmode="numeric" min="0" required></div>
+</div>
+<label for="f-photo">Фото чека</label>
+<input id="f-photo" type="file" accept="image/*">
+<button class="primary" type="submit">Зберегти</button>
+<p class="note">У застосунку фото збережеться у Firebase Storage, а запис — у Firestore.</p>
+</form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V12l2-5h10l2 5v4M3 16h18v3h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M5 10h10M15 8l3 3v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<script>
+{
+const KEY='csb-proto-v1';
+const seed={car:{name:'Audi Q5',sub:'2.0 TFSI · 2019',km:124560,nextTO:128760,insurance:'2027-10-15',warranty:'2027-10-10',vin:'WAUZZZ8R0KA000000',engine:'2.0 TFSI, 249 к.с.',fuel:'Бензин А-95'},
+records:[
+{id:1,date:'2026-12-08',title:'Заправка А-95, 46 л',km:124400,cost:2650,cat:'fuel'},
+{id:2,date:'2026-12-02',title:'Щітки склоочисника',km:124100,cost:900,cat:'parts'},
+{id:3,date:'2026-11-24',title:'Заправка А-95, 44 л',km:123700,cost:2550,cat:'fuel'},
+{id:4,date:'2026-11-10',title:'Заміна масла',km:123200,cost:2820,cat:'service'},
+{id:5,date:'2026-10-19',title:'Зимові шини',km:122300,cost:2300,cat:'parts'},
+{id:6,date:'2026-10-02',title:'Заправка А-95, 45 л',km:121900,cost:2500,cat:'fuel'},
+{id:7,date:'2026-08-28',title:'Заміна фільтрів',km:121340,cost:1450,cat:'service'},
+{id:8,date:'2026-07-21',title:'Заправка А-95, 47 л',km:120100,cost:2600,cat:'fuel'},
+{id:9,date:'2026-05-15',title:'Гальмівні колодки',km:118200,cost:4200,cat:'service'},
+{id:10,date:'2026-02-10',title:'Планове ТО',km:115000,cost:3600,cat:'service'}]};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){S=structuredClone(seed)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number(n).toLocaleString('uk-UA');
+const MON=['січ.','лют.','бер.','квіт.','трав.','черв.','лип.','серп.','вер.','жовт.','лист.','груд.'];
+const fdate=s=>{const[y,m,d]=s.split('-').map(Number);return d+' '+MON[m-1]+' '+y};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const days=s=>Math.round((parse(s)-today())/864e5);
+const ic=(n,c='icon')=>`<svg class="${c}"><use href="#i-${n}"/></svg>`;
+const CAT={service:['Сервіс','wrench'],parts:['Запчастини','cart'],fuel:['Пальне','fuel']};
+let histFilter='all',period='month';
+
+const carArt=`<svg viewBox="0 0 360 150" aria-hidden="true"><ellipse cx="180" cy="132" rx="150" ry="10" fill="#000" opacity=".5"/><path d="M40 112c0-18 8-26 30-30l40-26c14-9 26-12 48-12h52c22 0 36 5 52 16l30 22c28 4 40 12 40 30v8H40z" fill="#121214" stroke="#3a3a42"/><path d="M118 60c12-8 22-10 40-10h22v30h-84zM190 50h18c16 0 28 4 40 12l18 18h-76z" fill="#2a2d36"/><path d="M290 100h22" stroke="#ff6b7c" stroke-width="5" stroke-linecap="round"/><path d="M46 100h16" stroke="#f3f1f2" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="118" r="22" fill="#0b0b0c" stroke="#55555f" stroke-width="4"/><circle cx="270" cy="118" r="22" fill="#0b0b0c" stroke="#55555f" stroke-width="4"/><circle cx="100" cy="118" r="8" fill="#55555f"/><circle cx="270" cy="118" r="8" fill="#55555f"/></svg>`;
+
+const views={
+home(){const left=S.car.nextTO-S.car.km;return `
+<div class="carhead"><div><b>${esc(S.car.name)}</b><small>${esc(S.car.sub)}</small></div><button class="iconbtn" data-go="reminders" aria-label="Нагадування">${ic('bell')}</button></div>
+<div class="car">${carArt}</div>
+<button class="card km" id="km-edit"><span><small>Пробіг · натисніть, щоб оновити</small><strong>${num(S.car.km)} км</strong></span><span class="delta" style="color:${left<1000?'var(--red2)':'var(--mute)'}">ТО через ${num(Math.max(left,0))} км</span></button>
+<div class="grid">
+<button class="tile" data-go="history">${ic('wrench')}Сервіс</button>
+<button class="tile hot" data-add>${ic('cam')}Додати чек</button>
+<button class="tile" data-go="reminders">${ic('cal')}Нагадування</button>
+<button class="tile" data-go="stats">${ic('stats')}Статистика</button>
+</div>`},
+passport(){return `<h2>Паспорт авто</h2>
+<div class="car" style="height:150px">${carArt}</div>
+<div class="row">${ic('car')}<div class="grow">Технічні дані<small>${esc(S.car.engine)} · ${esc(S.car.fuel)}</small></div></div>
+<div class="row">${ic('doc')}<div class="grow">Документи<small>Техпаспорт · VIN ${esc(S.car.vin)}</small></div></div>
+<div class="row">${ic('shield')}<div class="grow">Страхування<small>до ${fdate(S.car.insurance)}</small></div></div>
+<div class="row">${ic('shield')}<div class="grow">Гарантія<small>до ${fdate(S.car.warranty)}</small></div></div>
+<button class="row hot" data-go="reminders">${ic('cal')}<div class="grow">Наступне обслуговування<small>ТО через ${num(Math.max(S.car.nextTO-S.car.km,0))} км</small></div>${ic('chev')}</button>`},
+history(){const list=S.records.filter(r=>histFilter==='all'||r.cat===histFilter).sort((a,b)=>b.date.localeCompare(a.date));
+const chips=[['all','Усе'],['service','Сервіс'],['parts','Запчастини'],['fuel','Пальне']].map(([k,t])=>`<button data-hf="${k}" aria-pressed="${histFilter===k}">${t}</button>`).join('');
+return `<h2>Історія обслуговування</h2><div class="chips" role="group" aria-label="Фільтр">${chips}</div>
+<div class="timeline">${list.map(r=>`<div class="ev"><span class="date">${fdate(r.date)}</span><div class="row">${ic(CAT[r.cat][1])}<div class="grow">${esc(r.title)}<small>${num(r.km)} км · ${num(r.cost)} грн${r.photo?' · чек додано':''}</small></div><button class="iconbtn" data-del="${r.id}" aria-label="Видалити запис">✕</button></div></div>`).join('')||'<p class="empty">Записів ще немає</p>'}</div>
+<button class="primary" data-add>+ Додати запис</button>`},
+stats(){const t=today(),inP=(d,p)=>{const x=parse(d);if(p==='all')return true;if(p==='year')return x.getFullYear()===t.getFullYear();return x.getFullYear()===t.getFullYear()&&x.getMonth()===t.getMonth()};
+const prevP=d=>{const x=parse(d);if(period==='month'){const pm=new Date(t.getFullYear(),t.getMonth()-1,1);return x.getFullYear()===pm.getFullYear()&&x.getMonth()===pm.getMonth()}if(period==='year')return x.getFullYear()===t.getFullYear()-1;return false};
+const cur=S.records.filter(r=>inP(r.date,period)),total=cur.reduce((s,r)=>s+r.cost,0),prev=S.records.filter(r=>prevP(r.date)).reduce((s,r)=>s+r.cost,0);
+const delta=prev?Math.round((total-prev)/prev*100):null;
+const cats=Object.keys(CAT).map(k=>{const v=cur.filter(r=>r.cat===k).reduce((s,r)=>s+r.cost,0);return{k,v,p:total?Math.round(v/total*100):0}});
+const months=[...Array(6)].map((_,i)=>{const d=new Date(t.getFullYear(),t.getMonth()-5+i,1);return{l:MON[d.getMonth()],v:S.records.filter(r=>{const x=parse(r.date);return x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth()}).reduce((s,r)=>s+r.cost,0)}});
+const max=Math.max(...months.map(m=>m.v),1);
+const chips=[['month','Місяць'],['year','Рік'],['all','Увесь період']].map(([k,l])=>`<button data-per="${k}" aria-pressed="${period===k}">${l}</button>`).join('');
+return `<h2>Статистика</h2><div class="chips" role="group" aria-label="Період">${chips}</div>
+<div class="card" style="margin-bottom:12px"><span class="label">Витрати</span><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big">${num(total)} грн</span>${delta===null?'':`<span class="delta" style="color:${delta>0?'var(--red2)':'#7fd6a4'}">${delta>0?'+':''}${delta}% ${delta>0?'більше':'менше'}</span>`}</div></div>
+<div class="card" style="margin-bottom:12px">${cats.map(c=>`<div class="cat"><span>${CAT[c.k][0]}</span><b>${num(c.v)} грн</b><span style="color:var(--mute);text-align:right">${c.p}%</span><div class="bar"><i style="width:${c.p}%"></i></div></div>`).join('')}</div>
+<div class="card"><span class="label">Динаміка витрат за 6 місяців</span><div class="chart">${months.map(m=>`<div title="${num(m.v)} грн"><span style="height:${m.v/max*100}%"></span>${m.l}</div>`).join('')}</div></div>`},
+reminders(){const items=[
+{t:'Планове ТО',s:`через ${num(Math.max(S.car.nextTO-S.car.km,0))} км (на ${num(S.car.nextTO)} км)`,hot:S.car.nextTO-S.car.km<5000,i:'wrench'},
+{t:'Страхування',s:`до ${fdate(S.car.insurance)} · залишилось ${days(S.car.insurance)} дн.`,hot:days(S.car.insurance)<30,i:'shield'},
+{t:'Гарантія',s:`до ${fdate(S.car.warranty)} · залишилось ${days(S.car.warranty)} дн.`,hot:days(S.car.warranty)<30,i:'shield'}];
+return `<h2>Нагадування</h2>${items.map(x=>`<div class="row${x.hot?' hot':''}">${ic(x.i)}<div class="grow">${x.t}<small>${x.s}</small></div></div>`).join('')}
+<label for="next-to">Наступне ТО на пробігу, км</label><input id="next-to" type="number" inputmode="numeric" value="${S.car.nextTO}">
+<p class="note">У застосунку нагадування прийдуть push-сповіщенням.</p>`},
+profile(){return `<h2>Профіль</h2>
+<div class="card"><span class="label">Акаунт</span><b>Демо-режим</b><p class="note" style="margin-top:6px">У застосунку тут вхід через Firebase Authentication (email або Google), а дані синхронізуються через Firestore між пристроями.</p></div>
+<button class="ghost" id="reset">Скинути демо-дані</button>`}};
+
+let cur='home';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
+const go=v=>{cur=v;$('#view').innerHTML=views[v]();$('#view').scrollTop=0;
+document.querySelectorAll('nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v||(v==='history'&&b.dataset.go==='home')||(v==='reminders'&&b.dataset.go==='home')?'page':'false'));
+if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)};
+const openSheet=()=>{const f=$('#form');f.reset();const t=today();$('#f-date').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;$('#f-km').value=S.car.km;$('#sheet').classList.add('open');$('#f-title').focus()};
+const closeSheet=()=>$('#sheet').classList.remove('open');
+
+$('#phone').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.go)go(b.dataset.go);
+else if('add' in b.dataset)openSheet();
+else if(b.dataset.hf){histFilter=b.dataset.hf;go('history')}
+else if(b.dataset.per){period=b.dataset.per;go('stats')}
+else if(b.dataset.del){S.records=S.records.filter(r=>r.id!=b.dataset.del);save();go('history');toast('Запис видалено')}
+else if(b.id==='close')closeSheet();
+else if(b.id==='reset'){S=structuredClone(seed);save();toast('Демо-дані відновлено')}
+else if(b.id==='km-edit'){b.outerHTML=`<form class="card km" id="km-form"><span style="flex:1"><label for="km-in" style="margin:0">Новий пробіг, км</label><input id="km-in" type="number" inputmode="numeric" min="0" value="${S.car.km}"></span><button class="iconbtn" style="background:var(--red);margin-left:10px" aria-label="Зберегти пробіг">✓</button></form>`;$('#km-in').focus()}});
+$('#phone').addEventListener('submit',e=>{if(e.target.id!=='km-form')return;e.preventDefault();const v=+$('#km-in').value;if(v>0){S.car.km=v;save();toast('Пробіг оновлено')}go('home')});
+$('#phone').addEventListener('change',e=>{if(e.target.id==='next-to'){const v=+e.target.value;if(v>0){S.car.nextTO=v;save();go('reminders');toast('Нагадування оновлено')}}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+const r={id:Date.now(),date:$('#f-date').value,title:$('#f-title').value.trim(),km:+$('#f-km').value,cost:+$('#f-cost').value,cat:$('#f-cat').value,photo:!!$('#f-photo').files.length};
+S.records.push(r);if(r.km>S.car.km)S.car.km=r.km;save();closeSheet();histFilter='all';go('history');toast('Запис додано')});
+const start=location.hash.slice(1);go(views[start]?start:'home');
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(views[h]&&h!==cur)go(h)});
+}
+</script>
+</body>
+</html>
