@@ -7,7 +7,7 @@ updated: 2026-12-15
 
 # Product Brief: Vroomly
 
-> Назва застосунку — **Vroomly** (репозиторій: car-service-book; файл Figma: «Auto Maintenance – Mileage Tracker»).
+> Назва застосунку — **Vroomly** (репозиторій: vroomly; файл Figma: «Auto Maintenance – Mileage Tracker»).
 
 ## Коротко
 
